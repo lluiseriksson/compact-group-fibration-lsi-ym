@@ -1,0 +1,56 @@
+import CompactGroupLSI
+
+-- Telescoping.lean (20 theorems)
+#print axioms CompactGroupLSI.RatQ.eqQ_refl
+#print axioms CompactGroupLSI.RatQ.eqQ_symm
+#print axioms CompactGroupLSI.RatQ.eqQ_trans
+#print axioms CompactGroupLSI.RatQ.add_eqQ_compat
+#print axioms CompactGroupLSI.RatQ.ltQ_of_le_and_lt
+#print axioms CompactGroupLSI.so_telescoping_identity
+#print axioms CompactGroupLSI.so_dim_weight_closed_form
+#print axioms CompactGroupLSI.so_beats_bakry_emery_all_N
+#print axioms CompactGroupLSI.so_below_casimir_all_N
+#print axioms CompactGroupLSI.so3_triple_bakry_emery
+#print axioms CompactGroupLSI.su_partial_fraction_all_N
+#print axioms CompactGroupLSI.suHarmonicDeficit_nonneg
+#print axioms CompactGroupLSI.suHarmonicDeficit_pos_ge_3
+#print axioms CompactGroupLSI.su_closed_form_ratio_all_N
+#print axioms CompactGroupLSI.su3_exact_80_over_39
+#print axioms CompactGroupLSI.u_beats_three_times_meckes_all_N
+#print axioms CompactGroupLSI.u2_u3_meckes_multiples
+#print axioms CompactGroupLSI.sp_partial_fraction_all_N
+#print axioms CompactGroupLSI.spHarmonicDeficit_ge_one_seventh
+#print axioms CompactGroupLSI.spHarmonicDeficit_gt_half_ge_10
+#print axioms CompactGroupLSI.sp_universal_n_plus_7_4_ge_10
+#print axioms CompactGroupLSI.sp_beats_n_plus_7_4_small
+#print axioms CompactGroupLSI.sp2_exact_35_over_9
+#print axioms CompactGroupLSI.sp_beats_bakry_emery_all_N
+
+-- UnitaryYM.lean (8 theorems)
+#print axioms CompactGroupLSI.pi_machin_ub_lt_3927_1250
+#print axioms CompactGroupLSI.exp_one_third_taylor_decomp
+#print axioms CompactGroupLSI.exp_one_third_lt_7_5
+#print axioms CompactGroupLSI.unitary_ym_osc_lt_one_third
+#print axioms CompactGroupLSI.unitary_ym_two_block_surplus
+#print axioms CompactGroupLSI.unitary_ym_or_gap_one_sixtieth
+#print axioms CompactGroupLSI.unitary_ym_axial_gap_all_d
+#print axioms CompactGroupLSI.unitary_ym_coupling_conversion
+
+-- SchwingerDyson.lean (16 theorems)
+#print axioms CompactGroupLSI.su2_riccati_barrier_core
+#print axioms CompactGroupLSI.su2_langevin_beats_szz_all_d
+#print axioms CompactGroupLSI.su2_w2_beats_szz
+#print axioms CompactGroupLSI.so_all_N_beats_four_thirds_szz
+#print axioms CompactGroupLSI.so_four_thirds_denom_identities
+#print axioms CompactGroupLSI.so3_beats_1_over_56
+#print axioms CompactGroupLSI.su_all_N_unif_1_over_15
+#print axioms CompactGroupLSI.su_unif_1_over_15_clearance
+#print axioms CompactGroupLSI.su3_refined_71_over_1000
+#print axioms CompactGroupLSI.su4_refined_74_over_1000
+#print axioms CompactGroupLSI.su10_refined_78_over_1000
+#print axioms CompactGroupLSI.su100_refined_795_over_10000
+#print axioms CompactGroupLSI.axial_gauge_incidence_all_d
+#print axioms CompactGroupLSI.axial_gauge_beats_szz_all_d
+#print axioms CompactGroupLSI.axial_gauge_4d_landmarks
+#print axioms CompactGroupLSI.su3_bimodal_barrier_exact
+#print axioms CompactGroupLSI.su_bimodal_barrier_ge_4_all_N

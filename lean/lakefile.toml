@@ -1,0 +1,7 @@
+name = "compact_group_lsi"
+version = "0.1.0"
+defaultTargets = ["CompactGroupLSI"]
+
+[[lean_lib]]
+name = "CompactGroupLSI"
+moreLeanArgs = ["-DwarningAsError=true"]
