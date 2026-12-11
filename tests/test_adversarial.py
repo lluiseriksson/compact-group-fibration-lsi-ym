@@ -69,6 +69,7 @@ def test_v04_unitary_ym_exact_certificate() -> None:
     res = vzf.check_v04_unitary_lattice_ym()
     assert res["surplus"] == Fraction(77, 64800)
     assert res["or_gap_norm"] == Fraction(1, 60)
+    assert res["w2_u_rowsum"] == Fraction(20, 21)
 
 
 def test_v04_negative_control_unitary_ym_overclaim_fails() -> None:
@@ -92,6 +93,21 @@ def test_v05_negative_control_so3_overclaim_fails() -> None:
     lam_fac = Fraction(1, 3)
     rho_s = Fraction(1, 12) - 2 * c
     assert lam_fac * rho_s < 48 * c * c
+
+
+def test_v05_negative_control_su3_71_over_1000_fails_repaired_bound() -> None:
+    # Under the repaired phase-integrated SU(N) bound, c = 71/1000 at N = 3 fails
+    # (exact max is ~0.070384, whereas c = 7/100 = 70/1000 passes with strict margin).
+    c = Fraction(71, 1000)
+    rho_s = Fraction(1, 2) - 2 * c
+    lam_fac = Fraction(8, 9)
+    pi_lb = Fraction(31415, 10000)
+    # Lower bounds on u and v: u_lb = 683/1000, v_lb = 694/1000
+    u_lb = Fraction(683, 1000)
+    v_lb = Fraction(694, 1000)
+    assert u_lb * u_lb * rho_s * rho_s <= (2 * c) ** 2 + rho_s / Fraction(9)
+    assert v_lb * v_lb * rho_s * rho_s <= (rho_s + 4 * pi_lb * pi_lb * c * c) / Fraction(9)
+    assert lam_fac * rho_s < 12 * (4 + u_lb + v_lb) * c * c
 
 
 def test_v06_axial_gauge_thresholds() -> None:

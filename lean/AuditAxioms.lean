@@ -16,6 +16,7 @@ import CompactGroupLSI
 #print axioms CompactGroupLSI.suHarmonicDeficit_pos_ge_3
 #print axioms CompactGroupLSI.su_closed_form_ratio_all_N
 #print axioms CompactGroupLSI.su3_exact_80_over_39
+#print axioms CompactGroupLSI.su3_beats_dimensional_cd
 #print axioms CompactGroupLSI.u_beats_three_times_meckes_all_N
 #print axioms CompactGroupLSI.u2_u3_meckes_multiples
 #print axioms CompactGroupLSI.sp_partial_fraction_all_N
@@ -35,6 +36,7 @@ import CompactGroupLSI
 #print axioms CompactGroupLSI.unitary_ym_or_gap_one_sixtieth
 #print axioms CompactGroupLSI.unitary_ym_axial_gap_all_d
 #print axioms CompactGroupLSI.unitary_ym_coupling_conversion
+#print axioms CompactGroupLSI.unitary_ym_w2_contraction_20_21
 
 -- SchwingerDyson.lean (16 theorems)
 #print axioms CompactGroupLSI.su2_riccati_barrier_core
@@ -45,9 +47,9 @@ import CompactGroupLSI
 #print axioms CompactGroupLSI.so3_beats_1_over_56
 #print axioms CompactGroupLSI.su_all_N_unif_1_over_15
 #print axioms CompactGroupLSI.su_unif_1_over_15_clearance
-#print axioms CompactGroupLSI.su3_refined_71_over_1000
-#print axioms CompactGroupLSI.su4_refined_74_over_1000
-#print axioms CompactGroupLSI.su10_refined_78_over_1000
+#print axioms CompactGroupLSI.su3_refined_7_over_100
+#print axioms CompactGroupLSI.su4_refined_73_over_1000
+#print axioms CompactGroupLSI.su10_refined_77_over_1000
 #print axioms CompactGroupLSI.su100_refined_795_over_10000
 #print axioms CompactGroupLSI.axial_gauge_incidence_all_d
 #print axioms CompactGroupLSI.axial_gauge_beats_szz_all_d

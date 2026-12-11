@@ -11,15 +11,33 @@ namespace CompactGroupLSI
 
 /-! ### 1. SU(2): Self-Contained Riccati Barrier & 1.886x SZZ W_2-Contraction -/
 
-/-- Algebraic core of the 1-line S^3 Riccati barrier proof:
-    for all s > 3 (specifically s = sqrt(9 + 3*kappa^2) > 3),
+/-- Algebraic core of the 1-line S^3 Riccati barrier proof over ALL rationals s > 3
+    (specifically s = sqrt(9 + 3*kappa^2) > 3 for every kappa > 0, including 3 < s < 4):
     2 * s * (s + 3) > 36, implying b'(kappa) = 9 / (2*s*(s+3)) < 1/4. -/
-theorem su2_riccati_barrier_core (s : Int) (hs : 3 < s) :
-    36 < 2 * s * (s + 3) := by
-  have h1 : 4 ≤ s := by omega
-  have h2 : 7 ≤ s + 3 := by omega
-  have h3 : 4 * 7 ≤ s * (s + 3) := Int.mul_le_mul h1 h2 (by omega) (by omega)
-  rw [Int.mul_assoc]
+theorem su2_riccati_barrier_core (s : RatQ) (hs : RatQ.ltQ (RatQ.ofInt 3) s) :
+    RatQ.ltQ (RatQ.ofInt 36) (RatQ.mul (RatQ.ofInt 2) (RatQ.mul s (RatQ.add s (RatQ.ofInt 3)))) := by
+  unfold RatQ.ltQ RatQ.mul RatQ.add RatQ.ofInt at *
+  dsimp only at *
+  have hd : (0 : Int) < (s.den : Int) := by have := s.den_pos; omega
+  have h1 : 3 * (s.den : Int) < s.num := by omega
+  have h2 : 6 * (s.den : Int) < s.num + 3 * (s.den : Int) := by omega
+  have h3 : (3 * (s.den : Int)) * (6 * (s.den : Int)) < s.num * (s.num + 3 * (s.den : Int)) := by
+    have ha : (3 * (s.den : Int)) * (6 * (s.den : Int)) < s.num * (6 * (s.den : Int)) :=
+      Int.mul_lt_mul_of_pos_right h1 (by omega)
+    have hb : s.num * (6 * (s.den : Int)) < s.num * (s.num + 3 * (s.den : Int)) :=
+      Int.mul_lt_mul_of_pos_left h2 (by omega)
+    omega
+  have h4 : (3 * (s.den : Int)) * (6 * (s.den : Int)) = 18 * ((s.den : Int) * (s.den : Int)) := by
+    calc
+      (3 * (s.den : Int)) * (6 * (s.den : Int))
+          = 3 * ((s.den : Int) * (6 * (s.den : Int))) := Int.mul_assoc _ _ _
+      _ = 3 * (6 * ((s.den : Int) * (s.den : Int))) := by rw [Int.mul_left_comm (s.den : Int) 6 (s.den : Int)]
+      _ = (3 * 6) * ((s.den : Int) * (s.den : Int)) := (Int.mul_assoc _ _ _).symm
+      _ = 18 * ((s.den : Int) * (s.den : Int)) := rfl
+  rw [Int.natCast_mul, Int.natCast_mul, Int.natCast_mul]
+  change 36 * (1 * ((s.den : Int) * ((s.den : Int) * 1))) <
+    2 * (s.num * (s.num * 1 + 3 * (s.den : Int))) * 1
+  rw [Int.one_mul, Int.mul_one, Int.mul_one, Int.mul_one]
   omega
 
 /-- SU(2) continuous Langevin LSI (ungauged): 12*(d-1) < 16*(d-1) for all d >= 2 (4/3x SZZ). -/
@@ -82,59 +100,61 @@ theorem su_unif_1_over_15_clearance :
     11 * 25 * 2 = 55 * 10 ∧ 8 * 30 * 2 = 48 * 10 ∧ 72 * 25 = 8 * 225 := by
   decide
 
-/-- Helper predicate for square-root-free L^2-Poincare rational certificates on SU(N):
-    Given c = p/q, u = pu/qu, v = pv/qv, certifies:
-      1) rho_s = 1/2 - 2c > 0
-      2) u^2 >= (2c/rho_s)^2 + 1/(N^2 * rho_s)
-      3) v^2 >= 1/(N^2 * rho_s)
-      4) ((N^2 - 1)/N^2) * rho_s > 36 * (1 + (1 + u + v)/3) * c^2. -/
+/-- Helper predicate for square-root-free L^2-Poincare rational certificates on SU(N)
+    (incorporating the SU(N) polar translation W_0 = e^{-i*theta/N} W and phase-integrated
+    bound |E[u]| <= (2*pi*c/rho_s)||A||_op with certified pi_ub = 3927/1250):
+    Given c, u, v, certifies:
+      1) rho = 1/2 - 2c > 0
+      2) u^2 * rho^2 >= (2c)^2 + rho / N^2
+      3) v^2 * rho^2 >= (rho + 4 * pi_ub^2 * c^2) / N^2
+      4) 12 * (4 + u + v) * c^2 < ((N^2 - 1)/N^2) * rho. -/
 abbrev sunRefinedCert (N : Nat) (hN : 3 ≤ N) (c u v : RatQ) : Prop :=
   let rho := RatQ.sub (RatQ.mkPos 1 2 (by omega)) (RatQ.mul (RatQ.ofInt 2) c)
   let invN2 := RatQ.mkPos 1 (N * N) (Nat.mul_pos (by omega) (by omega))
   let lam := RatQ.mkPos ((N * N - 1 : Nat) : Int) (N * N) (Nat.mul_pos (by omega) (by omega))
   let twoC := RatQ.mul (RatQ.ofInt 2) c
+  let piUB := RatQ.mkPos 3927 1250 (by omega)
+  let piUB2 := RatQ.mul piUB piUB
   let u2 := RatQ.mul u u
   let v2 := RatQ.mul v v
   let rho2 := RatQ.mul rho rho
-  -- u^2 * rho^2 >= (2c)^2 + invN2 * rho
   let condU := RatQ.leQ (RatQ.add (RatQ.mul twoC twoC) (RatQ.mul invN2 rho)) (RatQ.mul u2 rho2)
-  -- v^2 * rho >= invN2
-  let condV := RatQ.leQ invN2 (RatQ.mul v2 rho)
-  -- 36 * (4 + u + v) / 3 * c^2 = 12 * (4 + u + v) * c^2 < lam * rho
+  let phaseTerm := RatQ.mul (RatQ.ofInt 4) (RatQ.mul piUB2 (RatQ.mul c c))
+  let condV := RatQ.leQ (RatQ.mul invN2 (RatQ.add rho phaseTerm)) (RatQ.mul v2 rho2)
   let lhs := RatQ.mul (RatQ.ofInt 12) (RatQ.mul (RatQ.add (RatQ.ofInt 4) (RatQ.add u v)) (RatQ.mul c c))
   let rhs := RatQ.mul lam rho
   0 < rho.num ∧ condU ∧ condV ∧ RatQ.ltQ lhs rhs
 
-/-- QCD SU(3) refined certificate: c = 71/1000 (1.136x SZZ, i.e., |beta| <= 71/(1000(d-1))). -/
-theorem su3_refined_71_over_1000 :
+/-- QCD SU(3) refined certificate: c = 7/100 (1.120x SZZ, i.e., |beta| <= 7/(100(d-1))). -/
+theorem su3_refined_7_over_100 :
     sunRefinedCert 3 (by omega)
-      (RatQ.mkPos 71 1000 (by omega))
-      (RatQ.mkPos 171 250 (by omega))
-      (RatQ.mkPos 279 500 (by omega)) := by
+      (RatQ.mkPos 7 100 (by omega))
+      (RatQ.mkPos 679 1000 (by omega))
+      (RatQ.mkPos 689 1000 (by omega)) := by
   decide
 
-/-- SU(4) refined certificate: c = 74/1000 (1.184x SZZ). -/
-theorem su4_refined_74_over_1000 :
+/-- SU(4) refined certificate: c = 73/1000 (1.168x SZZ). -/
+theorem su4_refined_73_over_1000 :
     sunRefinedCert 4 (by omega)
-      (RatQ.mkPos 74 1000 (by omega))
-      (RatQ.mkPos 149 250 (by omega))
-      (RatQ.mkPos 211 500 (by omega)) := by
+      (RatQ.mkPos 73 1000 (by omega))
+      (RatQ.mkPos 589 1000 (by omega))
+      (RatQ.mkPos 531 1000 (by omega)) := by
   decide
 
-/-- SU(10) refined certificate: c = 78/1000 (1.248x SZZ). -/
-theorem su10_refined_78_over_1000 :
+/-- SU(10) refined certificate: c = 77/1000 (1.232x SZZ). -/
+theorem su10_refined_77_over_1000 :
     sunRefinedCert 10 (by omega)
-      (RatQ.mkPos 78 1000 (by omega))
-      (RatQ.mkPos 97 200 (by omega))
-      (RatQ.mkPos 171 1000 (by omega)) := by
+      (RatQ.mkPos 77 1000 (by omega))
+      (RatQ.mkPos 477 1000 (by omega))
+      (RatQ.mkPos 221 1000 (by omega)) := by
   decide
 
-/-- SU(100) refined certificate: c = 795/10000 (1.272x SZZ). -/
+/-- SU(100) refined certificate: c = 159/2000 = 795/10000 (1.272x SZZ). -/
 theorem su100_refined_795_over_10000 :
     sunRefinedCert 100 (by omega)
-      (RatQ.mkPos 795 10000 (by omega))
+      (RatQ.mkPos 159 2000 (by omega))
       (RatQ.mkPos 467 1000 (by omega))
-      (RatQ.mkPos 9 500 (by omega)) := by
+      (RatQ.mkPos 23 1000 (by omega)) := by
   decide
 
 /-! ### 4. Axial-Gauge Continuous Riemannian Langevin LSI (Open Boundary, ALL d >= 2) -/

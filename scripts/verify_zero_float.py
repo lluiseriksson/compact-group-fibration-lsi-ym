@@ -173,6 +173,9 @@ def check_v03_compact_group_telescoping(n_max: int = 100) -> dict[str, Fraction]
         assert rho_sp > Fraction(n + 1), f"Sp({n}) below BE N+1"
         assert rho_sp <= Fraction(2 * n + 1), f"Sp({n}) exceeded Casimir 2N+1"
 
+    # Check dimensional CD(K, n) comparison at SU(3): n = 8, K = 3/2 -> n*K/(n-1) = 12/7 < 80/39
+    assert rho_su3 > Fraction(12, 7)
+
     return {"SU(3)": rho_su3, "Sp(2)": rho_sp2}
 
 
@@ -196,7 +199,11 @@ def check_v04_unitary_lattice_ym() -> dict[str, Fraction]:
     # Product Otto-Reznikoff off-diagonal sum <= 3*gamma*N = (1/3)*N
     or_gap_norm = lam_norm - 3 * gamma
     assert or_gap_norm == Fraction(1, 60) and or_gap_norm > 0
-    return {"osc_ub": osc_ub, "surplus": surplus, "or_gap_norm": or_gap_norm}
+    # Geodesic-W2 Dobrushin contraction for U(N) with V_max <= 1/rho_s:
+    # row-sum <= 6*(d-1)*N*|beta| / (7N/20) <= (1/3) / (7/20) = 20/21 < 1!
+    w2_u_rowsum = Fraction(1, 3) / lam_norm
+    assert w2_u_rowsum == Fraction(20, 21) and w2_u_rowsum < 1
+    return {"osc_ub": osc_ub, "surplus": surplus, "or_gap_norm": or_gap_norm, "w2_u_rowsum": w2_u_rowsum}
 
 
 def check_v05_schwinger_dyson_w2_dobrushin(n_max: int = 100) -> dict[str, Fraction]:
@@ -231,25 +238,26 @@ def check_v05_schwinger_dyson_w2_dobrushin(n_max: int = 100) -> dict[str, Fracti
         # alpha = 3 -> 36*(1 + 3/3)*c^2 = 72*c^2
         assert lam_fac * rho_s > 72 * c_unif * c_unif
 
-    # (b) L^2-Poincare refined bound on h_2:
-    # alpha <= 1 + sqrt((2c/rho_s)^2 + 1/(N^2 rho_s)) + 1/(N sqrt(rho_s))
-    # Verify exact rational certificates without square roots using rational upper bounds u, v:
-    #   u >= sqrt((2c/rho_s)^2 + 1/(N^2 rho_s))  <=> u^2 >= (2c/rho_s)^2 + 1/(N^2 rho_s)
-    #   v >= 1/(N sqrt(rho_s))                   <=> v^2 >= 1/(N^2 rho_s)
-    #   and lam_fac * rho_s > 36 * (1 + (1 + u + v)/3) * c^2.
+    # (b) L^2-Poincare refined bound on h_2 (with SU(N) polar translation W_0 = e^{-i*theta/N} W
+    #     and phase-integrated bound |E[u]| <= (2*pi*c / tilde_rho_s) ||A||_op):
+    # alpha <= 1 + sqrt((2c/rho_s)^2 + 1/(N^2 rho_s)) + (1/(N sqrt(rho_s)))*sqrt(1 + 4*pi^2*c^2/rho_s)
+    # Verify exact square-root-free rational certificates using certified pi_ub = 3927/1250:
+    #   u^2 * rho_s^2 >= (2c)^2 + rho_s / N^2
+    #   v^2 * rho_s^2 >= (rho_s + 4 * pi_ub^2 * c^2) / N^2
+    #   and lam_fac * rho_s > 36 * (1 + (1 + u + v)/3) * c^2 = 12 * (4 + u + v) * c^2.
+    pi_ub = Fraction(3927, 1250)
     refined_certs = [
         # (N_min, c, u, v)
-        (3, Fraction(71, 1000), Fraction(171, 250), Fraction(279, 500)),
-        (4, Fraction(74, 1000), Fraction(149, 250), Fraction(211, 500)),
-        (5, Fraction(755, 10000), Fraction(11, 20), Fraction(339, 1000)),
-        (10, Fraction(78, 1000), Fraction(97, 200), Fraction(171, 1000)),
-        (100, Fraction(795, 10000), Fraction(467, 1000), Fraction(9, 500)),
+        (3, Fraction(7, 100), Fraction(679, 1000), Fraction(689, 1000)),
+        (4, Fraction(73, 1000), Fraction(589, 1000), Fraction(531, 1000)),
+        (10, Fraction(77, 1000), Fraction(477, 1000), Fraction(221, 1000)),
+        (100, Fraction(159, 2000), Fraction(467, 1000), Fraction(23, 1000)),
     ]
     for n_min, c, u, v in refined_certs:
         rho_s = Fraction(1, 2) - 2 * c
         assert rho_s > 0
-        assert u * u >= (2 * c / rho_s) ** 2 + Fraction(1, n_min * n_min) / rho_s
-        assert v * v >= Fraction(1, n_min * n_min) / rho_s
+        assert u * u * rho_s * rho_s >= (2 * c) ** 2 + rho_s / Fraction(n_min * n_min)
+        assert v * v * rho_s * rho_s >= (rho_s + 4 * pi_ub * pi_ub * c * c) / Fraction(n_min * n_min)
         alpha_ub = Fraction(1) + u + v
         lam_fac = Fraction(n_min * n_min - 1, n_min * n_min)
         assert lam_fac * rho_s > 36 * (Fraction(1) + alpha_ub / 3) * c * c
@@ -258,8 +266,8 @@ def check_v05_schwinger_dyson_w2_dobrushin(n_max: int = 100) -> dict[str, Fracti
         "SU2_c_witness": Fraction(1, 9),
         "SO3_c_witness": c_so3,
         "SUN_unif_c": c_unif,
-        "SU3_refined_c": Fraction(71, 1000),
-        "SU100_refined_c": Fraction(795, 10000),
+        "SU3_refined_c": Fraction(7, 100),
+        "SU100_refined_c": Fraction(159, 2000),
     }
 
 

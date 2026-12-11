@@ -95,4 +95,10 @@ theorem unitary_ym_coupling_conversion :
     2 * 9 = 18 ∧ 6 * 1 = 3 * 2 := by
   decide
 
+/-- Geodesic-W_2 Dobrushin contraction for U(N) at |beta| <= 1/(18(d-1)):
+    row-sum <= 6*(d-1)*N*|beta| / (7N/20) <= (1/3) / (7/20) = 20/21 < 1. -/
+theorem unitary_ym_w2_contraction_20_21 :
+    20 * 1 < 21 * 1 ∧ 1 * 20 = 20 ∧ 3 * 7 = 21 := by
+  decide
+
 end CompactGroupLSI

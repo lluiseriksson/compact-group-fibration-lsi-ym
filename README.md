@@ -23,7 +23,7 @@ Companion zero-float exact-$\mathbb{Q}/\mathbb{Z}$ verifier and pure-`Init` cons
 3. **Improved Strong-Coupling $SU(N)$ and $SO(N)$ Lattice Yang–Mills Thresholds vs Shen–Zhu–Zhu (*CMP* 2023) (Theorem 1.3):**
    - **Continuous Riemannian Langevin LSI (ungauged):** $SU(2)$ beats SZZ by $\frac{4}{3}\times$ ($|\beta| < \frac{1}{12(d-1)}$).
    - **Axial-Gauge Continuous Riemannian Langevin LSI (free boundary, all gauge-invariant observables):** strictly improves SZZ for every $d \ge 2$: $|\beta| < \frac{1}{16d - 24}$ ($SU(N)$), $|\beta| < \frac{N-2}{(32d - 48)N}$ ($SO(N)$), and $|\beta| < \frac{1}{12d - 20}$ ($SU(2)$, $1.714\times$ SZZ in $d=4$).
-   - **Geodesic-$W_2$ Contraction / Uniqueness / $O(|E|\log|E|)$ Heat-Bath Mixing / Exponential Decay / $\mathrm{WI}$:** $SU(2)$ $|\beta| < \frac{1}{6\sqrt{2}(d-1)}$ ($1.886\times$ SZZ); $SO(N)$ ($N \ge 3$) strictly beats $\frac{N-2}{24(d-1)N}$ ($\frac{4}{3}\times$ SZZ for all $N \ge 3$, $1.714\times$ at $SO(3)$); $SU(N)$ ($N \ge 3$) uniformly beats $\frac{1}{15(d-1)}$ via the one-line bound and reaches $\frac{71}{1000(d-1)}$ at $SU(3)$ ($1.136\times$ SZZ) up to $\frac{795}{10000(d-1)}$ at $SU(100)$ ($1.272\times$ SZZ).
+   - **Geodesic-$W_2$ Contraction / Uniqueness / $O(|E|\log|E|)$ Heat-Bath Mixing / Exponential Decay / $\mathrm{WI}$:** $SU(2)$ $|\beta| < \frac{1}{6\sqrt{2}(d-1)}$ ($1.886\times$ SZZ); $SO(N)$ ($N \ge 3$) strictly beats $\frac{N-2}{24(d-1)N}$ ($\frac{4}{3}\times$ SZZ for all $N \ge 3$, $1.714\times$ at $SO(3)$); $SU(N)$ ($N \ge 3$) uniformly beats $\frac{1}{15(d-1)}$ via the one-line bound and reaches $\frac{7}{100(d-1)}$ at $SU(3)$ ($1.120\times$ SZZ) up to $\frac{795}{10000(d-1)}$ at $SU(100)$ ($1.272\times$ SZZ).
 
 4. **Casimir Bracketing & Bimodal $SU(N \ge 3)$ Matrix-vMF Obstruction (Theorem 1.4):**
    - Exact separating energy barrier $\Delta_N = N\cos(\pi/N) - (N - 2) \ge \frac{1}{2}$ for all $N \ge 3$ on $SU(N)$ with $A = \kappa e^{i\pi/N} I_N$, proving exponential collapse of both spectral gap and LSI constant as $\kappa \to \infty$.
@@ -37,11 +37,11 @@ python3 -u scripts/verify_zero_float.py
 # 2. Adversarial test suite with negative controls
 pytest -q -W error
 
-# 3. Pure-Init constructive Lean 4.36.0 build & 49-theorem axiom audit
+# 3. Pure-Init constructive Lean 4.36.0 build & 51-theorem axiom audit
 cd lean && lake build && lake env lean AuditAxioms.lean
 ```
 
-All 49 exported Lean 4.36.0 theorems compile with `-DwarningAsError=true`, zero `Mathlib`, zero `sorryAx`, zero `Classical.choice`, and zero `native_decide`.
+All 51 exported Lean 4.36.0 theorems compile with `-DwarningAsError=true`, zero `Mathlib`, zero `sorryAx`, zero `Classical.choice`, and zero `native_decide`. (These verify the exact algebraic identities, rational certificates, and discrete inequalities; all analytic proofs are self-contained in the manuscript.)
 
 ## License
 

@@ -254,6 +254,12 @@ theorem su3_exact_80_over_39 :
     80 * 1 > 39 * 2 ∧ 80 * 2 > 39 * 3 := by
   refine ⟨by decide, by omega, by omega⟩
 
+/-- At SU(3) (dim n = 8, Ric K = 3/2), dimensional CD(K, n) Bakry-Emery gives n*K/(n-1) = 12/7;
+    our Schur-averaged fibration bound 80/39 strictly beats 12/7 (80*7 = 560 > 468 = 39*12). -/
+theorem su3_beats_dimensional_cd :
+    80 * 7 > 39 * 12 := by
+  decide
+
 /-! ### 3. U(N): Shattering Meckes (2013/2019) by Strictly > 3x for ALL N >= 2 -/
 
 /-- Universal > 3x Meckes theorem for U(N):
