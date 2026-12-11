@@ -20,6 +20,8 @@ import CompactGroupLSI
 #print axioms CompactGroupLSI.u_beats_three_times_meckes_all_N
 #print axioms CompactGroupLSI.u2_u3_meckes_multiples
 #print axioms CompactGroupLSI.sp_partial_fraction_all_N
+#print axioms CompactGroupLSI.ratQ_add_pos_le
+#print axioms CompactGroupLSI.ratQ_add_pos_lt
 #print axioms CompactGroupLSI.spHarmonicDeficit_ge_one_seventh
 #print axioms CompactGroupLSI.spHarmonicDeficit_gt_half_ge_10
 #print axioms CompactGroupLSI.sp_universal_n_plus_7_4_ge_10

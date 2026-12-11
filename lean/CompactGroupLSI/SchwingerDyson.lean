@@ -123,7 +123,7 @@ abbrev sunRefinedCert (N : Nat) (hN : 3 ≤ N) (c u v : RatQ) : Prop :=
   let condV := RatQ.leQ (RatQ.mul invN2 (RatQ.add rho phaseTerm)) (RatQ.mul v2 rho2)
   let lhs := RatQ.mul (RatQ.ofInt 12) (RatQ.mul (RatQ.add (RatQ.ofInt 4) (RatQ.add u v)) (RatQ.mul c c))
   let rhs := RatQ.mul lam rho
-  0 < rho.num ∧ condU ∧ condV ∧ RatQ.ltQ lhs rhs
+  0 < rho.num ∧ 0 < u.num ∧ 0 < v.num ∧ condU ∧ condV ∧ RatQ.ltQ lhs rhs
 
 /-- QCD SU(3) refined certificate: c = 7/100 (1.120x SZZ, i.e., |beta| <= 7/(100(d-1))). -/
 theorem su3_refined_7_over_100 :

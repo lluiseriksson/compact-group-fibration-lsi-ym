@@ -37,11 +37,11 @@ python3 -u scripts/verify_zero_float.py
 # 2. Adversarial test suite with negative controls
 pytest -q -W error
 
-# 3. Pure-Init constructive Lean 4.36.0 build & 51-theorem axiom audit
+# 3. Pure-Init constructive Lean 4.36.0 build & 53-theorem axiom audit
 cd lean && lake build && lake env lean AuditAxioms.lean
 ```
 
-All 51 exported Lean 4.36.0 theorems compile with `-DwarningAsError=true`, zero `Mathlib`, zero `sorryAx`, zero `Classical.choice`, and zero `native_decide`. (These verify the exact algebraic identities, rational certificates, and discrete inequalities; all analytic proofs are self-contained in the manuscript.)
+All 53 public exported Lean 4.36.0 theorems compile with `-DwarningAsError=true`, zero `Mathlib`, zero `sorryAx`, zero `Classical.choice`, and zero `native_decide`. (These verify the exact algebraic identities, rational certificates, and discrete inequalities; all analytic proofs are self-contained in the manuscript.)
 
 ## License
 

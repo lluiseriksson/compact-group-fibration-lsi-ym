@@ -35,7 +35,7 @@ jobs:
           lake build
           lake env lean AuditAxioms.lean > audit.out
           cat audit.out
-          test "$(wc -l < audit.out)" -eq 51
+          test "$(wc -l < audit.out)" -eq 53
           if grep -E 'sorryAx|Classical\.choice|ofReduceBool|trustCompiler' audit.out; then
             echo "FORBIDDEN AXIOM DETECTED"
             exit 1
